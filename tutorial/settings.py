@@ -85,7 +85,8 @@ WSGI_APPLICATION = 'tutorial.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
-if os.environ.get('WEBSITE_SITE_NAME'):
+# Si existe la carpeta persistente de Azure (funciona en Web y en SSH)
+if os.path.exists('/home/site'):
     # Modo Producción: Guarda la base de datos en la memoria persistente
     DB_PATH = '/home/site/db.sqlite3'
 else:
@@ -95,7 +96,7 @@ else:
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'NAME': DB_PATH,
     }
 }
 
@@ -163,9 +164,9 @@ CORS_ALLOW_ALL_ORIGINS = True
 STATIC_URL = 'static/'
 STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 
-MEDIA_URL = "/media/"
+MEDIA_URL = '/media/'
 # Si estamos en Azure, guardamos en el almacenamiento persistente
-if os.environ.get('WEBSITE_SITE_NAME'):
+if os.path.exists('/home/site'):
     MEDIA_ROOT = '/home/site/media'
 else:
     # Si estamos en local, guardamos en la carpeta del proyecto
