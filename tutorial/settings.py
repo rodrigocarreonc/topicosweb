@@ -26,7 +26,11 @@ SECRET_KEY = 'django-insecure--r2@mf92s9k$1zp&2=m@5@$0l61y!^h_*)bm!q3yq-7tdb6xw0
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [
+    'topicos-epfmfpaxbadrghhj.mexicocentral-01.azurewebsites.net',
+    'localhost',
+    '127.0.0.1'
+]
 
 
 # Application definition
