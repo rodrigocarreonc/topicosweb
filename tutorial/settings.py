@@ -85,6 +85,13 @@ WSGI_APPLICATION = 'tutorial.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
+if os.environ.get('WEBSITE_SITE_NAME'):
+    # Modo Producción: Guarda la base de datos en la memoria persistente
+    DB_PATH = '/home/site/db.sqlite3'
+else:
+    # Modo Local: Guarda la base de datos en la carpeta del proyecto
+    DB_PATH = BASE_DIR / 'db.sqlite3'
+
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
