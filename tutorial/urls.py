@@ -13,6 +13,9 @@ from .quickstart.views import ObtainAuthToken, CustomAuthToken
 
 from .quickstart.views import me, CardViewSet
 
+from django.urls import re_path
+from django.views.static import serve
+
 from tutorial.quickstart import views
 
 router = routers.DefaultRouter()
@@ -35,5 +38,8 @@ urlpatterns = [
     path('reset-token/', views.ResetTokenView.as_view(), name='reset-token'),
 ]
 
-if(settings.DEBUG):
-    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+urlpatterns += [
+    re_path(r'^media/(?P<path>.*)$', serve, {
+        'document_root': settings.MEDIA_ROOT,
+    }),
+]

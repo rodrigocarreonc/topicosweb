@@ -164,4 +164,9 @@ STATIC_URL = 'static/'
 STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 
 MEDIA_URL = "/media/"
-MEDIA_ROOT = os.path.join(BASE_DIR, "media")
+# Si estamos en Azure, guardamos en el almacenamiento persistente
+if os.environ.get('WEBSITE_SITE_NAME'):
+    MEDIA_ROOT = '/home/site/media'
+else:
+    # Si estamos en local, guardamos en la carpeta del proyecto
+    MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
